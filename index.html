@@ -55,7 +55,8 @@
       @bottom-right { content: none; }
     }
 
-    @page blank_page {
+    @page back_cover_page {
+      margin: 0;
       @bottom-left { content: none; }
       @bottom-right { content: none; }
     }
@@ -163,18 +164,12 @@
       page-break-before: always;
     }
 
-    .blank-verso {
-      page: blank_page;
-      break-before: page;
-      height: 100%;
-    }
-
     .devanagari {
       font-family: var(--font-devanagari);
       font-weight: 400;
     }
 
-    /* ==================== COVER PAGE ==================== */
+    /* ==================== FRONT COVER PAGE ==================== */
     .cover-page {
       width: 210mm;
       height: 275mm;
@@ -289,7 +284,7 @@
     }
 
     .colophon-block {
-      max-width: 128mm;
+      max-width: 132mm;
       border-top: 0.5pt solid var(--rule-subtle);
       padding-top: 6mm;
     }
@@ -496,7 +491,7 @@
       color: var(--ink-muted);
       border-top: 0.5pt solid var(--rule-subtle);
       padding-top: 4mm;
-      max-width: 120mm;
+      max-width: 125mm;
     }
 
     /* ==================== ARTWORK PLATE PAGES ==================== */
@@ -744,6 +739,121 @@
       color: var(--accent-ochre);
       margin-bottom: 0.5mm;
     }
+
+    /* ==================== MUSEUM BACK COVER ==================== */
+    .back-cover-page {
+      page: back_cover_page;
+      break-before: page;
+      width: 210mm;
+      height: 275mm;
+      padding: 32mm 24mm 24mm 24mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--bg-paper);
+    }
+
+    .back-cover-blurb {
+      max-width: 142mm;
+      margin-top: 12mm;
+    }
+
+    .back-cover-blurb p {
+      font-size: 11.8pt;
+      line-height: 1.72;
+      color: var(--ink-primary);
+      margin-bottom: 5mm;
+      text-align: left;
+    }
+
+    .back-cover-rule {
+      width: 22mm;
+      height: 0.75pt;
+      background-color: var(--accent-ochre);
+      margin: 8mm 0;
+    }
+
+    .back-cover-cycles {
+      font-family: var(--font-sans);
+      font-size: 7.2pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      line-height: 1.85;
+    }
+
+    .back-cover-bottom {
+      border-top: 0.5pt solid var(--rule-subtle);
+      padding-top: 7mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10mm;
+    }
+
+    .back-cover-imprint {
+      display: flex;
+      flex-direction: column;
+      gap: 4mm;
+    }
+
+    .back-cover-logos {
+      display: flex;
+      align-items: center;
+      gap: 6mm;
+    }
+
+    .back-cover-logos img {
+      height: 14mm;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .back-cover-address {
+      font-family: var(--font-sans);
+      font-size: 6.8pt;
+      letter-spacing: 0.11em;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .isbn-box {
+      width: 44mm;
+      height: 26mm;
+      border: 0.5pt solid var(--rule-subtle);
+      background-color: #FFFFFF;
+      padding: 2.5mm 3mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .isbn-text {
+      font-family: var(--font-sans);
+      font-size: 6.5pt;
+      letter-spacing: 0.08em;
+      color: var(--ink-primary);
+    }
+
+    .isbn-bars-placeholder {
+      width: 100%;
+      flex: 1;
+      margin-top: 1.5mm;
+      background: repeating-linear-gradient(
+        90deg,
+        #161616,
+        #161616 1px,
+        transparent 1px,
+        transparent 3px,
+        #161616 3px,
+        #161616 5px,
+        transparent 5px,
+        transparent 6px
+      );
+      opacity: 0.18;
+    }
   </style>
 </head>
 <body>
@@ -766,7 +876,7 @@
       <p class="cover-subtitle">Cross-Cultural Dialogues on Shared Canvases</p>
       <div class="cover-rule"></div>
       <div class="cover-cycles">
-        I. Samay <span class="devanagari">(समय)</span> <span>·</span> II. Aliferous
+        I. Aliferous <span>·</span> II. Samay <span class="devanagari">(समय)</span>
       </div>
     </div>
 
@@ -776,7 +886,7 @@
       </div>
       <div class="cover-location">
         Goa · Prague<br />
-        Králíky · Černošín
+        Černošín · Králíky
       </div>
     </div>
   </section>
@@ -786,7 +896,7 @@
     <div class="colophon-block">
       <span class="eyebrow">Publication Colophon</span>
       <p>
-        Published on the occasion of the international exhibition cycle <em>Symbiosis: Cross-Cultural Dialogues on Shared Canvases</em>, uniting the collaborative painting series <em>Samay</em> and <em>Aliferous</em>.
+        Published on the occasion of the international exhibition cycle <em>Symbiosis: Cross-Cultural Dialogues on Shared Canvases</em>, uniting the collaborative painting series <em>Aliferous</em> and <em>Samay</em>.
       </p>
       <p>
         Conceived and initiated by Hesham Malik in partnership with Carpe Diem Art Gallery, Majorda, Goa, India, where all forty-one works documented in this volume were created through direct studio collaboration.
@@ -796,10 +906,10 @@
       <p>Carpe Diem Art Gallery, Majorda, Salcete, Goa 403713, India<br />Daegal Godinho, Founder &amp; Director</p>
 
       <span class="colophon-label">International Museum Hosts</span>
-      <p>Králíky Municipal Museum, Králíky, Czech Republic<br />Museum of Černošín, Černošín, Czech Republic</p>
+      <p>Museum of Černošín, Černošín, Czech Republic<br />Králíky Municipal Museum, Králíky, Czech Republic</p>
 
-      <span class="colophon-label">Copyright &amp; Rights</span>
-      <p>© 2026 Carpe Diem Art Gallery, Goa, and the participating artists. All rights reserved. No part of this publication may be reproduced or transmitted in any form without prior written permission from the publisher and the artists.</p>
+      <span class="colophon-label">ISBN &amp; Copyright</span>
+      <p>ISBN 978-XX-XXXXX-XX-X<br />© 2026 Carpe Diem Art Gallery, Goa, and the participating artists. All rights reserved. No part of this publication may be reproduced or transmitted in any form without prior written permission from the publisher and the artists.</p>
     </div>
   </section>
 
@@ -822,12 +932,12 @@
         <span class="toc-meta">Introductory Essay</span>
       </li>
       <li class="toc-item toc-item-major">
-        <div><span class="toc-title">Chapter I · Samay <span class="devanagari">(समय)</span></span><span class="toc-sub">Mohan Naik &amp; Hesham Malik</span></div>
-        <span class="toc-meta">Plates 1 – 20</span>
+        <div><span class="toc-title">Chapter I · Aliferous</span><span class="toc-sub">Five Goan Women Artists &amp; Hesham Malik</span></div>
+        <span class="toc-meta">Plates 1 – 21</span>
       </li>
       <li class="toc-item toc-item-major">
-        <div><span class="toc-title">Chapter II · Aliferous</span><span class="toc-sub">Five Goan Women Artists &amp; Hesham Malik</span></div>
-        <span class="toc-meta">Plates 21 – 41</span>
+        <div><span class="toc-title">Chapter II · Samay <span class="devanagari">(समय)</span></span><span class="toc-sub">Mohan Naik &amp; Hesham Malik</span></div>
+        <span class="toc-meta">Plates 22 – 41</span>
       </li>
       <li class="toc-item toc-item-major">
         <div><span class="toc-title">Participating Artists</span><span class="toc-sub">Biographical Notes</span></div>
@@ -857,7 +967,7 @@
         In biological systems, symbiosis describes a sustained, intimate coexistence between distinct organisms—an exchange in which neither participant forfeits its essential nature, yet both are altered by proximity. Transposed into the studio, <em>Symbiosis</em> begins with a deceptively simple proposition: two painters working sequentially and responsively upon a single physical canvas. Initiated by Prague-based artist Hesham Malik in partnership with Carpe Diem Art Gallery in Majorda, Goa, the project replaces the solitary conventions of easel painting with a deliberate field of visual negotiation.
       </p>
       <p>
-        Rather than illustrating a predetermined theme or dividing the picture plane into polite compartments, each work unfolds as a live call and response. Malik establishes an atmospheric foundation of hand-applied grounds, textured mineral surfaces, and expressive linear rhythms shaped by his nomadic years across the Middle East, East Africa, Southeast Asia, and Central Europe. Into these charged fields enter six distinct voices of contemporary Goan painting—first Mohan Naik in the twenty-painting cycle <em>Samay</em>, and subsequently five women artists—Nirupa Naik, Shilpa Nasnolkar, Sonia Rodrigues Sabharwal, Veenita Chendvankar, and Yolanda De Sousa—in the twenty-one works of <em>Aliferous</em>.
+        Rather than illustrating a predetermined theme or dividing the picture plane into polite compartments, each work unfolds as a live call and response. Malik establishes an atmospheric foundation of hand-applied grounds, textured mineral surfaces, and expressive linear rhythms shaped by his nomadic years across the Middle East, East Africa, Southeast Asia, and Central Europe. Into these charged fields enter six distinct voices of contemporary Goan painting: five women artists—Nirupa Naik, Shilpa Nasnolkar, Sonia Rodrigues Sabharwal, Veenita Chendvankar, and Yolanda De Sousa—in the twenty-one works of <em>Aliferous</em>, alongside Mohan Naik in the twenty-painting cycle <em>Samay</em>.
       </p>
       <p>
         Across forty-one canvases realized in Goa between 2022 and 2026, distinct pictorial languages collide and reconcile in real time. Pastoral stillness meets gestural urgency; architectural memory and botanical ornament encounter raw pigment and incised relief. Every brushstroke preserved on the linen records a moment of listening, restraint, or bold intervention—demonstrating that cross-cultural dialogue is most compelling when it leaves its seams visible on the surface.
@@ -880,18 +990,7 @@
         Set within a mid-18th-century ancestral house in South Goa, Carpe Diem Art Gallery has served since 2012 as an active hub for contemporary art, ceramics, and cross-cultural exchange. The gallery was the studio home where <em>Symbiosis</em> took physical form, and it will host the cycle's concluding Indian exhibition in 2027–2028.
       </p>
       <div class="leader-line">
-        <strong>Daegal Godinho</strong>, <em>Founder &amp; Director</em> — Daegal Godinho was instrumental in bringing the Goan artists into <em>Symbiosis</em>. He met personally with each painter, articulated the vision of working on a shared canvas, and provided the institutional and studio support at Carpe Diem that enabled both <em>Samay</em> and <em>Aliferous</em> to take shape in Goa.
-      </div>
-    </div>
-
-    <div class="institution-block">
-      <h3 class="institution-name">Králíky Municipal Museum</h3>
-      <span class="institution-location">Králíky, Czech Republic</span>
-      <p class="institution-desc">
-        Situated on the main square of Králíky in the Pardubice Region, the municipal museum houses regional historical collections alongside a program of temporary exhibitions. In January and February 2025, its galleries hosted the European premiere of <em>Samay</em> (Time).
-      </p>
-      <div class="leader-line">
-        <strong>Michal Kos</strong>, <em>Director</em> — Director of the Králíky Municipal Museum, responsible for the museum's administration and exhibition schedule during the <em>Samay</em> presentation.
+        <strong>Daegal Godinho</strong>, <em>Founder &amp; Director</em> — Daegal Godinho was instrumental in bringing the Goan artists into <em>Symbiosis</em>. He met personally with each painter, articulated the vision of working on a shared canvas, and provided the institutional and studio support at Carpe Diem that enabled both <em>Aliferous</em> and <em>Samay</em> to take shape in Goa.
       </div>
     </div>
 
@@ -903,6 +1002,17 @@
       </p>
       <div class="leader-line">
         <strong>Martina Sihelská</strong>, <em>Curator &amp; Head of Museum Operations</em> — Responsible for the museum's day-to-day operations and exhibition programming in Černošín during the <em>Aliferous</em> showing.
+      </div>
+    </div>
+
+    <div class="institution-block">
+      <h3 class="institution-name">Králíky Municipal Museum</h3>
+      <span class="institution-location">Králíky, Czech Republic</span>
+      <p class="institution-desc">
+        Situated on the main square of Králíky in the Pardubice Region, the municipal museum houses regional historical collections alongside a program of temporary exhibitions. In January and February 2025, its galleries hosted the European premiere of <em>Samay</em> (Time).
+      </p>
+      <div class="leader-line">
+        <strong>Michal Kos</strong>, <em>Director</em> — Director of the Králíky Municipal Museum, responsible for the museum's administration and exhibition schedule during the <em>Samay</em> presentation.
       </div>
     </div>
   </section>
@@ -917,13 +1027,13 @@
 
     <div class="essay-body">
       <p class="lead-in">
-        When Carpe Diem Art Gallery opened its doors in Majorda over a decade ago, our ambition was never merely to hang finished pictures upon white walls, but to cultivate a living threshold where artists from Goa and across the world could test new ideas in conversation. Few endeavors have embodied that spirit as vividly as <em>Symbiosis</em>. From the earliest studio sessions with Hesham Malik and Mohan Naik through the expansive, multi-voice exchanges of <em>Aliferous</em>, the gallery became a site of sustained artistic trust.
+        When Carpe Diem Art Gallery opened its doors in Majorda over a decade ago, our ambition was never merely to hang finished pictures upon white walls, but to cultivate a living threshold where artists from Goa and across the world could test new ideas in conversation. Few endeavors have embodied that spirit as vividly as <em>Symbiosis</em>. From the expansive, multi-voice exchanges of <em>Aliferous</em> to the meditative dialogues of <em>Samay</em>, the gallery became a site of sustained artistic trust.
       </p>
       <p>
         Collaboration asks a rare generosity of any established painter. Each of the six Goan artists participating in this cycle brings decades of hard-won visual vocabulary—rooted in the landscapes, domestic interiors, ecological rhythms, and cultural memory of the Konkan coast. To step before a canvas already bearing another artist's mark requires both humility and conviction: the willingness to respond to an unfamiliar cadence without surrendering one's own hand.
       </p>
       <p>
-        Seeing these forty-one paintings travel from our courtyard studios in Goa to museum audiences in Králíky and Černošín—and preparing for their eventual homecoming to India in 2027–2028—affirms that genuine cultural exchange does not erase difference. Instead, it reveals how deeply two distant worlds can illuminate one another when given a common ground.
+        Seeing these forty-one paintings travel from our courtyard studios in Goa to museum audiences in Černošín and Králíky—and preparing for their eventual homecoming to India in 2027–2028—affirms that genuine cultural exchange does not erase difference. Instead, it reveals how deeply two distant worlds can illuminate one another when given a common ground.
       </p>
     </div>
 
@@ -933,9 +1043,295 @@
     </div>
   </section>
 
-  <!-- ==================== 7. CHAPTER I: SAMAY ==================== -->
+  <!-- ==================== 7. CHAPTER I: ALIFEROUS ==================== -->
   <section class="page-break chapter-divider">
     <span class="chapter-num">Chapter I</span>
+    <h2 class="chapter-title">Aliferous</h2>
+    <div class="chapter-devanagari" style="font-style: italic;">Winged · Having Wings</div>
+    <p class="chapter-collaborators">
+      Nirupa Naik · Shilpa Nasnolkar · Sonia Rodrigues Sabharwal · Veenita Chendvankar · Yolanda De Sousa · Hesham Malik
+    </p>
+    <div class="chapter-venue">
+      Created at Carpe Diem Art Gallery, Goa · Exhibited at Museum of Černošín, Czech Republic (September 15 – November 12, 2025)
+    </div>
+  </section>
+
+  <section class="page-break">
+    <div class="essay-header">
+      <span class="eyebrow">Chapter I · Curatorial Essay</span>
+      <h2 class="essay-title">Aliferous: Five Voices in Flight</h2>
+      <p class="essay-subtitle">Goan Women Artists in Dialogue with Hesham Malik</p>
+    </div>
+
+    <div class="essay-body">
+      <p class="lead-in">
+        Opening the visual sequence of <em>Symbiosis</em> as a polyphonic chorus, <em>Aliferous</em>—derived from the Latin <em>alifer</em>, meaning "bearing wings"—brings Hesham Malik into direct studio partnership with five prominent Goan women artists: Nirupa Naik, Shilpa Nasnolkar, Sonia Rodrigues Sabharwal, Veenita Chendvankar, and Yolanda De Sousa.
+      </p>
+      <p>
+        Across twenty-one canvases, each collaborator introduces a distinct universe of form and memory into Malik's textured grounds. Nirupa Naik weaves contemplative stillness and lyrical interiority; Shilpa Nasnolkar brings vivid chromatic energy and expressive figuration; Sonia Rodrigues Sabharwal infuses botanical delicacy and ecological mindfulness; Veenita Chendvankar contributes poetic abstraction and rhythmic spatial balance; and Yolanda De Sousa anchors the exchange with luminous color and observations of Goan life.
+      </p>
+      <p>
+        Exhibited from September to November 2025 at the Museum of Černošín in Western Bohemia—where its opening drew warm civic celebration and press attention across both the Czech Republic and Goa—<em>Aliferous</em> stands as a tribute to creative agency, resilience, and shared flight across cultural horizons.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== PLATES 1–21: ALIFEROUS ==================== -->
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-01.jpg" alt="Plate 1 — Aliferous I" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 1</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous I</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-02.jpg" alt="Plate 2 — Aliferous II" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 2</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous II</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-03.jpg" alt="Plate 3 — Aliferous III" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 3</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous III</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-04.jpg" alt="Plate 4 — Aliferous IV" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 4</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous IV</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-05.jpg" alt="Plate 5 — Aliferous V" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 5</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous V</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-06.jpg" alt="Plate 6 — Aliferous VI" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 6</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous VI</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-07.jpg" alt="Plate 7 — Aliferous VII" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 7</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous VII</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-08.jpg" alt="Plate 8 — Aliferous VIII" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 8</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous VIII</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-09.jpg" alt="Plate 9 — Aliferous IX" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 9</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous IX</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-10.jpg" alt="Plate 10 — Aliferous X" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 10</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous X</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-11.jpg" alt="Plate 11 — Aliferous XI" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 11</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous XI</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-12.jpg" alt="Plate 12 — Aliferous XII" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 12</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous XII</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-13.jpg" alt="Plate 13 — Aliferous XIII" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 13</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous XIII</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-14.jpg" alt="Plate 14 — Aliferous XIV" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 14</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous XIV</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-15.jpg" alt="Plate 15 — Aliferous XV" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 15</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous XV</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-16.jpg" alt="Plate 16 — Aliferous XVI" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 16</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous XVI</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-17.jpg" alt="Plate 17 — Aliferous XVII" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 17</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous XVII</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-18.jpg" alt="Plate 18 — Aliferous XVIII" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 18</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous XVIII</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-19.jpg" alt="Plate 19 — Aliferous XIX" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 19</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous XIX</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-20.jpg" alt="Plate 20 — Aliferous XX" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 20</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous XX</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <section class="plate-page">
+    <div class="plate-mat"><img src="aliferous-21.jpg" alt="Plate 21 — Aliferous XXI" /></div>
+    <div class="plate-caption">
+      <div class="plate-caption-main">
+        <span class="plate-number">Plate 21</span>
+        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
+        <div class="plate-work-title">Aliferous XXI</div>
+      </div>
+      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. CHAPTER II: SAMAY ==================== -->
+  <section class="page-break chapter-divider">
+    <span class="chapter-num">Chapter II</span>
     <h2 class="chapter-title">Samay</h2>
     <div class="chapter-devanagari devanagari">समय · Time</div>
     <p class="chapter-collaborators">
@@ -948,7 +1344,7 @@
 
   <section class="page-break">
     <div class="essay-header">
-      <span class="eyebrow">Chapter I · Curatorial Essay</span>
+      <span class="eyebrow">Chapter II · Curatorial Essay</span>
       <h2 class="essay-title">Samay: Poetics of Contemplative Time</h2>
       <p class="essay-subtitle">Mohan Naik &amp; Hesham Malik</p>
     </div>
@@ -966,12 +1362,12 @@
     </div>
   </section>
 
-  <!-- ==================== PLATES 1–20: SAMAY ==================== -->
+  <!-- ==================== PLATES 22–41: SAMAY ==================== -->
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-01.jpg" alt="Plate 1 — Samay I" /></div>
+    <div class="plate-mat"><img src="samay-01.jpg" alt="Plate 22 — Samay I" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 1</span>
+        <span class="plate-number">Plate 22</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay I</div>
       </div>
@@ -980,10 +1376,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-02.jpg" alt="Plate 2 — Samay II" /></div>
+    <div class="plate-mat"><img src="samay-02.jpg" alt="Plate 23 — Samay II" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 2</span>
+        <span class="plate-number">Plate 23</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay II</div>
       </div>
@@ -992,10 +1388,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-03.jpg" alt="Plate 3 — Samay III" /></div>
+    <div class="plate-mat"><img src="samay-03.jpg" alt="Plate 24 — Samay III" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 3</span>
+        <span class="plate-number">Plate 24</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay III</div>
       </div>
@@ -1004,10 +1400,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-04.jpg" alt="Plate 4 — Samay IV" /></div>
+    <div class="plate-mat"><img src="samay-04.jpg" alt="Plate 25 — Samay IV" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 4</span>
+        <span class="plate-number">Plate 25</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay IV</div>
       </div>
@@ -1016,10 +1412,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-05.jpg" alt="Plate 5 — Samay V" /></div>
+    <div class="plate-mat"><img src="samay-05.jpg" alt="Plate 26 — Samay V" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 5</span>
+        <span class="plate-number">Plate 26</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay V</div>
       </div>
@@ -1028,10 +1424,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-06.jpg" alt="Plate 6 — Samay VI" /></div>
+    <div class="plate-mat"><img src="samay-06.jpg" alt="Plate 27 — Samay VI" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 6</span>
+        <span class="plate-number">Plate 27</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay VI</div>
       </div>
@@ -1040,10 +1436,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-07.jpg" alt="Plate 7 — Samay VII" /></div>
+    <div class="plate-mat"><img src="samay-07.jpg" alt="Plate 28 — Samay VII" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 7</span>
+        <span class="plate-number">Plate 28</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay VII</div>
       </div>
@@ -1052,10 +1448,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-08.jpg" alt="Plate 8 — Samay VIII" /></div>
+    <div class="plate-mat"><img src="samay-08.jpg" alt="Plate 29 — Samay VIII" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 8</span>
+        <span class="plate-number">Plate 29</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay VIII</div>
       </div>
@@ -1064,10 +1460,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-09.jpg" alt="Plate 9 — Samay IX" /></div>
+    <div class="plate-mat"><img src="samay-09.jpg" alt="Plate 30 — Samay IX" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 9</span>
+        <span class="plate-number">Plate 30</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay IX</div>
       </div>
@@ -1076,10 +1472,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-10.jpg" alt="Plate 10 — Samay X" /></div>
+    <div class="plate-mat"><img src="samay-10.jpg" alt="Plate 31 — Samay X" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 10</span>
+        <span class="plate-number">Plate 31</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay X</div>
       </div>
@@ -1088,10 +1484,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-11.jpg" alt="Plate 11 — Samay XI" /></div>
+    <div class="plate-mat"><img src="samay-11.jpg" alt="Plate 32 — Samay XI" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 11</span>
+        <span class="plate-number">Plate 32</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay XI</div>
       </div>
@@ -1100,10 +1496,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-12.jpg" alt="Plate 12 — Samay XII" /></div>
+    <div class="plate-mat"><img src="samay-12.jpg" alt="Plate 33 — Samay XII" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 12</span>
+        <span class="plate-number">Plate 33</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay XII</div>
       </div>
@@ -1112,10 +1508,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-13.jpg" alt="Plate 13 — Samay XIII" /></div>
+    <div class="plate-mat"><img src="samay-13.jpg" alt="Plate 34 — Samay XIII" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 13</span>
+        <span class="plate-number">Plate 34</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay XIII</div>
       </div>
@@ -1124,10 +1520,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-14.jpg" alt="Plate 14 — Samay XIV" /></div>
+    <div class="plate-mat"><img src="samay-14.jpg" alt="Plate 35 — Samay XIV" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 14</span>
+        <span class="plate-number">Plate 35</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay XIV</div>
       </div>
@@ -1136,10 +1532,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-15.jpg" alt="Plate 15 — Samay XV" /></div>
+    <div class="plate-mat"><img src="samay-15.jpg" alt="Plate 36 — Samay XV" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 15</span>
+        <span class="plate-number">Plate 36</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay XV</div>
       </div>
@@ -1148,10 +1544,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-16.jpg" alt="Plate 16 — Samay XVI" /></div>
+    <div class="plate-mat"><img src="samay-16.jpg" alt="Plate 37 — Samay XVI" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 16</span>
+        <span class="plate-number">Plate 37</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay XVI</div>
       </div>
@@ -1160,10 +1556,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-17.jpg" alt="Plate 17 — Samay XVII" /></div>
+    <div class="plate-mat"><img src="samay-17.jpg" alt="Plate 38 — Samay XVII" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 17</span>
+        <span class="plate-number">Plate 38</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay XVII</div>
       </div>
@@ -1172,10 +1568,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-18.jpg" alt="Plate 18 — Samay XVIII" /></div>
+    <div class="plate-mat"><img src="samay-18.jpg" alt="Plate 39 — Samay XVIII" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 18</span>
+        <span class="plate-number">Plate 39</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay XVIII</div>
       </div>
@@ -1184,10 +1580,10 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-19.jpg" alt="Plate 19 — Samay XIX" /></div>
+    <div class="plate-mat"><img src="samay-19.jpg" alt="Plate 40 — Samay XIX" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 19</span>
+        <span class="plate-number">Plate 40</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay XIX</div>
       </div>
@@ -1196,300 +1592,14 @@
   </section>
 
   <section class="plate-page">
-    <div class="plate-mat"><img src="samay-20.jpg" alt="Plate 20 — Samay XX" /></div>
+    <div class="plate-mat"><img src="samay-20.jpg" alt="Plate 41 — Samay XX" /></div>
     <div class="plate-caption">
       <div class="plate-caption-main">
-        <span class="plate-number">Plate 20</span>
+        <span class="plate-number">Plate 41</span>
         <div class="plate-artists">Mohan Naik &amp; Hesham Malik</div>
         <div class="plate-work-title">Samay XX</div>
       </div>
       <div class="plate-specs">Acrylic and mixed media on canvas<br />2022–2024 · Goa, India</div>
-    </div>
-  </section>
-
-  <!-- ==================== 8. CHAPTER II: ALIFEROUS ==================== -->
-  <section class="page-break chapter-divider">
-    <span class="chapter-num">Chapter II</span>
-    <h2 class="chapter-title">Aliferous</h2>
-    <div class="chapter-devanagari" style="font-style: italic;">Winged · Having Wings</div>
-    <p class="chapter-collaborators">
-      Nirupa Naik · Shilpa Nasnolkar · Sonia Rodrigues Sabharwal · Veenita Chendvankar · Yolanda De Sousa · Hesham Malik
-    </p>
-    <div class="chapter-venue">
-      Created at Carpe Diem Art Gallery, Goa · Exhibited at Museum of Černošín, Czech Republic (September 15 – November 12, 2025)
-    </div>
-  </section>
-
-  <section class="page-break">
-    <div class="essay-header">
-      <span class="eyebrow">Chapter II · Curatorial Essay</span>
-      <h2 class="essay-title">Aliferous: Five Voices in Flight</h2>
-      <p class="essay-subtitle">Goan Women Artists in Dialogue with Hesham Malik</p>
-    </div>
-
-    <div class="essay-body">
-      <p class="lead-in">
-        Expanding the one-to-one format of <em>Samay</em> into a polyphonic chorus, <em>Aliferous</em>—derived from the Latin <em>alifer</em>, meaning "bearing wings"—brings Hesham Malik into direct studio partnership with five prominent Goan women artists: Nirupa Naik, Shilpa Nasnolkar, Sonia Rodrigues Sabharwal, Veenita Chendvankar, and Yolanda De Sousa.
-      </p>
-      <p>
-        Across twenty-one canvases, each collaborator introduces a distinct universe of form and memory into Malik's textured grounds. Nirupa Naik weaves contemplative stillness and lyrical interiority; Shilpa Nasnolkar brings vivid chromatic energy and expressive figuration; Sonia Rodrigues Sabharwal infuses botanical delicacy and ecological mindfulness; Veenita Chendvankar contributes poetic abstraction and rhythmic spatial balance; and Yolanda De Sousa anchors the exchange with luminous color and observations of Goan life.
-      </p>
-      <p>
-        Exhibited from September to November 2025 at the Museum of Černošín in Western Bohemia—where its opening drew warm civic celebration and press attention across both the Czech Republic and Goa—<em>Aliferous</em> stands as a tribute to creative agency, resilience, and shared flight across cultural horizons.
-      </p>
-    </div>
-  </section>
-
-  <!-- ==================== PLATES 21–41: ALIFEROUS ==================== -->
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-01.jpg" alt="Plate 21 — Aliferous I" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 21</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous I</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-02.jpg" alt="Plate 22 — Aliferous II" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 22</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous II</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-03.jpg" alt="Plate 23 — Aliferous III" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 23</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous III</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-04.jpg" alt="Plate 24 — Aliferous IV" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 24</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous IV</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-05.jpg" alt="Plate 25 — Aliferous V" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 25</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous V</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-06.jpg" alt="Plate 26 — Aliferous VI" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 26</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous VI</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-07.jpg" alt="Plate 27 — Aliferous VII" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 27</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous VII</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-08.jpg" alt="Plate 28 — Aliferous VIII" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 28</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous VIII</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-09.jpg" alt="Plate 29 — Aliferous IX" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 29</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous IX</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-10.jpg" alt="Plate 30 — Aliferous X" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 30</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous X</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-11.jpg" alt="Plate 31 — Aliferous XI" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 31</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous XI</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-12.jpg" alt="Plate 32 — Aliferous XII" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 32</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous XII</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-13.jpg" alt="Plate 33 — Aliferous XIII" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 33</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous XIII</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-14.jpg" alt="Plate 34 — Aliferous XIV" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 34</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous XIV</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-15.jpg" alt="Plate 35 — Aliferous XV" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 35</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous XV</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-16.jpg" alt="Plate 36 — Aliferous XVI" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 36</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous XVI</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-17.jpg" alt="Plate 37 — Aliferous XVII" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 37</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous XVII</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-18.jpg" alt="Plate 38 — Aliferous XVIII" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 38</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous XVIII</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-19.jpg" alt="Plate 39 — Aliferous XIX" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 39</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous XIX</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-20.jpg" alt="Plate 40 — Aliferous XX" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 40</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous XX</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
-    </div>
-  </section>
-
-  <section class="plate-page">
-    <div class="plate-mat"><img src="aliferous-21.jpg" alt="Plate 41 — Aliferous XXI" /></div>
-    <div class="plate-caption">
-      <div class="plate-caption-main">
-        <span class="plate-number">Plate 41</span>
-        <div class="plate-artists">Goan Women Artists &amp; Hesham Malik</div>
-        <div class="plate-work-title">Aliferous XXI</div>
-      </div>
-      <div class="plate-specs">Acrylic and mixed media on canvas<br />2024–2025 · Goa, India</div>
     </div>
   </section>
 
@@ -1597,7 +1707,7 @@
         <div>
           <h3 class="journey-venue">Carpe Diem Art Gallery, Majorda, Goa, India</h3>
           <p class="journey-detail">
-            Project inception and studio creation. All forty-one collaborative canvases across <em>Samay</em> and <em>Aliferous</em> were conceived and painted on-site through direct studio dialogue between Hesham Malik and the six participating Goan artists.
+            Project inception and studio creation. All forty-one collaborative canvases across <em>Aliferous</em> and <em>Samay</em> were conceived and painted on-site through direct studio dialogue between Hesham Malik and the six participating Goan artists.
           </p>
         </div>
       </div>
@@ -1674,7 +1784,7 @@
         "Indian Newspapers Write About Černošín — Indian Culture Opens on Saturday." Regional Press Dispatch, September 15, 2025.
       </li>
       <li>
-        "Aliferous: Their Fame Reached Distant Lands." <em>Gomantak</em> (<em>Rang Dekhani</em> supplement), Panaji, Goa, September 18, 2025[cite: 1].
+        "Aliferous: Their Fame Reached Distant Lands." <em>Gomantak</em> (<em>Rang Dekhani</em> supplement), Panaji, Goa, September 18, 2025.
       </li>
       <li>
         Sihelská, Martina. "Newspapers in India Write About Černošín." Critical feature and curatorial commentary (sihelska.cz), September 2025.
@@ -1685,6 +1795,16 @@
     <div class="ephemera-grid">
       <div class="ephemera-card">
         <div class="ephemera-mat">
+          <img src="poster-cernosin.jpg" alt="Exhibition Poster — Aliferous (Winged), Museum of Černošín, 2025" />
+        </div>
+        <div class="ephemera-caption">
+          <strong>Aliferous (Winged)</strong>
+          Museum of Černošín, Czech Republic<br />September 15 – November 12, 2025
+        </div>
+      </div>
+
+      <div class="ephemera-card">
+        <div class="ephemera-mat">
           <img src="poster-kraliky.jpg" alt="Exhibition Poster — Samay (Time), Králíky Municipal Museum, 2025" />
         </div>
         <div class="ephemera-caption">
@@ -1692,15 +1812,39 @@
           Králíky Municipal Museum, Czech Republic<br />January 9 – February 28, 2025
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="ephemera-card">
-        <div class="ephemera-mat">
-          <img src="poster-cernosin.jpg" alt="Exhibition Poster — Aliferous (Winged), Museum of Černošín, 2025" />
+  <!-- ==================== 12. MUSEUM BACK COVER ==================== -->
+  <section class="back-cover-page">
+    <div class="back-cover-blurb">
+      <span class="eyebrow">About the Publication</span>
+      <p>
+        <em>Symbiosis: Cross-Cultural Dialogues on Shared Canvases</em> documents forty-one collaborative paintings created at Carpe Diem Art Gallery in Majorda, Goa, between 2022 and 2026. Initiated by Prague-based artist Hesham Malik in partnership with six contemporary Goan painters—Nirupa Naik, Shilpa Nasnolkar, Sonia Rodrigues Sabharwal, Veenita Chendvankar, and Yolanda De Sousa in <em>Aliferous</em>, and Mohan Naik in <em>Samay</em> (Time)—the volume traces an extraordinary studio exchange across continents, generations, and painterly traditions.
+      </p>
+      <div class="back-cover-rule"></div>
+      <div class="back-cover-cycles">
+        I. Aliferous · Museum of Černošín, 2025<br />
+        II. Samay <span class="devanagari">(समय)</span> · Králíky Municipal Museum, 2025<br />
+        Concluding Presentation · Carpe Diem Art Gallery, Goa, 2027–2028
+      </div>
+    </div>
+
+    <div class="back-cover-bottom">
+      <div class="back-cover-imprint">
+        <div class="back-cover-logos">
+          <img src="logo-carpediem.png" alt="Carpe Diem Art Gallery" />
         </div>
-        <div class="ephemera-caption">
-          <strong>Aliferous (Winged)</strong>
-          Museum of Černošín, Czech Republic<br />September 15 – November 12, 2025
+        <div class="back-cover-address">
+          Carpe Diem Art Gallery<br />
+          Majorda, Salcete, Goa 403713, India · carpediemgoa.com<br />
+          Exhibited at Museum of Černošín &amp; Králíky Municipal Museum, Czech Republic
         </div>
+      </div>
+
+      <div class="isbn-box">
+        <span class="isbn-text">ISBN 978-XX-XXXXX-XX-X</span>
+        <div class="isbn-bars-placeholder" aria-hidden="true"></div>
       </div>
     </div>
   </section>
