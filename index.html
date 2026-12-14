@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Symbiosis: Cross-Cultural Dialogues on Shared Canvases</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Paged.js Print Engine for Live Running Headers, Page Numbers & Print-Ready PDF -->
+  <script src="https://unpkg.com/pagedjs/dist/paged.polyfill.js"></script>
+  <style>
+    :root {
+      --bg-paper: #fdfcf9;
+      --ink-primary: #181818;
+      --ink-secondary: #4a4a48;
+      --ink-muted: #767570;
+      --accent-ochre: #9c7a3c;
+      --rule-light: #e2dfd7;
+      --plate-mat: #f4f2ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: 210mm 270mm;
+      margin: 22mm 20mm 24mm 20mm;
+      @top-left {
+        content: "SYMBIOSIS";
+        font-family: 'Inter', sans-serif;
+        font-size: 7.5pt;
+        letter-spacing: 0.18em;
+        color: #767570;
+      }
+      @top-right {
+        content: "CARPE DIEM ART & LEARNING CENTER · GOA";
+        font-family: 'Inter', sans-serif;
+        font-size: 7.5pt;
+        letter-spacing: 0.14em;
+        color: #767570;
+      }
+      @bottom-center {
+        content: counter(page);
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 10pt;
+        color: #4a4a48;
+      }
+    }
+
+    @page :first {
+      @top-left { content: none; }
+      @top-right { content: none; }
+      @bottom-center { content: none; }
+    }
+
+    @page no-header {
+      @top-left { content: none; }
+      @top-right { content: none; }
+      @bottom-center { content: none; }
+    }
+
+    body {
+      background: #e9e7e1;
+      color: var(--ink-primary);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 11.5pt;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Paged.js Screen Preview Styling */
+    .pagedjs_pages {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12mm 0;
+    }
+
+    .pagedjs_page {
+      background: var(--bg-paper);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+      margin-bottom: 12mm;
+    }
+
+    .page {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    @media print {
+      body {
+        background: var(--bg-paper);
+      }
+      .pagedjs_pages {
+        padding: 0;
+      }
+      .pagedjs_page {
+        box-shadow: none;
+        margin-bottom: 0;
+      }
+    }
+
+    .eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 7.5pt;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-ochre);
+      margin-bottom: 6mm;
+    }
+
+    h1.book-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42pt;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--ink-primary);
+    }
+
+    h2.subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16pt;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink-secondary);
+      margin-top: 4mm;
+    }
+
+    h2.section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24pt;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      margin-bottom: 6mm;
+      color: var(--ink-primary);
+    }
+
+    h3.sub-heading {
+      font-family: 'Inter', sans-serif;
+      font-size: 8.5pt;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      margin-top: 6mm;
+      margin-bottom: 2.5mm;
+    }
+
+    p {
+      margin-bottom: 4mm;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .divider {
+      width: 28mm;
+      height: 1px;
+      background: var(--accent-ochre);
+      margin: 7mm 0;
+    }
+
+    .divider-center {
+      width: 32mm;
+      height: 1px;
+      background: var(--accent-ochre);
+      margin: 8mm auto;
+    }
+
+    /* Cover & Front Matter */
+    .cover-page {
+      page: no-header;
+      justify-content: space-between;
+      text-align: center;
+      border: 1px solid var(--rule-light);
+      padding: 20mm 16mm;
+    }
+
+    .cover-meta {
+      font-family: 'Inter', sans-serif;
+      font-size: 8pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      line-height: 1.9;
+    }
+
+    .colophon-page {
+      page: no-header;
+      font-family: 'Inter', sans-serif;
+      font-size: 8.2pt;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+
+    .colophon-block {
+      margin-bottom: 5.5mm;
+      padding-bottom: 4.5mm;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .colophon-block:last-child {
+      border-bottom: none;
+    }
+
+    .colophon-label {
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 7.2pt;
+      color: var(--ink-primary);
+      display: block;
+      margin-bottom: 1.5mm;
+    }
+
+    /* TOC */
+    .toc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 3.5mm 0;
+      border-bottom: 1px dotted var(--rule-light);
+      font-size: 12pt;
+    }
+
+    .toc-chapter {
+      font-weight: 600;
+    }
+
+    .toc-detail {
+      font-family: 'Inter', sans-serif;
+      font-size: 8pt;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* Chapter Divider */
+    .chapter-opener {
+      page: no-header;
+      justify-content: center;
+      text-align: left;
+      padding-left: 10mm;
+      border-left: 2px solid var(--accent-ochre);
+    }
+
+    .chapter-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 8.5pt;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent-ochre);
+      margin-bottom: 4mm;
+    }
+
+    .chapter-title {
+      font-size: 34pt;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 4mm;
+    }
+
+    .chapter-artists {
+      font-size: 14pt;
+      font-style: italic;
+      color: var(--ink-secondary);
+      margin-bottom: 8mm;
+    }
+
+    .chapter-venue {
+      font-family: 'Inter', sans-serif;
+      font-size: 8.5pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      line-height: 1.8;
+    }
+
+    /* Artwork Plate Layout */
+    .plate-page {
+      justify-content: space-between;
+    }
+
+    .plate-frame {
+      width: 100%;
+      height: 150mm;
+      background: var(--plate-mat);
+      border: 1px solid var(--rule-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6mm;
+      margin-bottom: 5mm;
+    }
+
+    .plate-frame.portrait {
+      height: 160mm;
+    }
+
+    .plate-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .plate-caption-box {
+      border-top: 1px solid var(--ink-primary);
+      padding-top: 3.5mm;
+    }
+
+    .plate-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.5mm;
+    }
+
+    .plate-number {
+      font-family: 'Inter', sans-serif;
+      font-size: 7.5pt;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-ochre);
+    }
+
+    .plate-specs {
+      font-family: 'Inter', sans-serif;
+      font-size: 7.8pt;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .plate-title {
+      font-size: 15pt;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .plate-title .devanagari {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-weight: 400;
+      font-size: 12pt;
+      color: var(--ink-secondary);
+      margin-left: 2mm;
+    }
+
+    .plate-creators {
+      font-size: 10.5pt;
+      font-style: italic;
+      color: var(--ink-secondary);
+      margin-bottom: 2.5mm;
+    }
+
+    .plate-note {
+      font-size: 10pt;
+      line-height: 1.52;
+      color: var(--ink-secondary);
+      text-align: left;
+      margin-bottom: 0;
+    }
+
+    /* Timeline & Bios */
+    .timeline-item {
+      margin-bottom: 5mm;
+      padding-left: 5mm;
+      border-left: 1.5px solid var(--accent-ochre);
+    }
+
+    .timeline-phase {
+      font-family: 'Inter', sans-serif;
+      font-size: 7.8pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-ochre);
+    }
+
+    .bio-entry {
+      margin-bottom: 5.5mm;
+    }
+
+    .bio-name {
+      font-size: 13pt;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 1mm;
+    }
+
+    .bio-role {
+      font-family: 'Inter', sans-serif;
+      font-size: 7.5pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-ochre);
+      margin-bottom: 1.5mm;
+    }
+
+    .bio-text {
+      font-size: 10.2pt;
+      line-height: 1.55;
+      margin-bottom: 0;
+    }
+
+    .signatures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12mm;
+      margin-top: 10mm;
+      padding-top: 6mm;
+      border-top: 1px solid var(--rule-light);
+    }
+
+    .sig-name {
+      font-weight: 600;
+      font-size: 12pt;
+    }
+
+    .sig-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 7.8pt;
+      color: var(--ink-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    /* Back Cover */
+    .back-cover-page {
+      page: no-header;
+      justify-content: space-between;
+      border: 1px solid var(--rule-light);
+      padding: 22mm 18mm;
+    }
+
+    .back-cover-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid var(--rule-light);
+      padding-top: 6mm;
+    }
+
+    .isbn-box {
+      width: 44mm;
+      height: 24mm;
+      border: 1px dashed var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 6.8pt;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      text-align: center;
+      padding: 2mm;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER / TITLE PAGE -->
+  <section class="page cover-page">
+    <div style="margin-top: 14mm;">
+      <div class="eyebrow">Exhibition Monograph &amp; Archival Record</div>
+      <h1 class="book-title">Symbiosis</h1>
+      <h2 class="subtitle">Cross-Cultural Dialogues on Shared Canvases</h2>
+      <div class="divider-center"></div>
+      <p style="text-align: center; font-size: 11.5pt; color: var(--ink-secondary); max-width: 135mm; margin: 0 auto;">
+        Documenting the Collaborative Museum Cycles <em>Samay – Čas</em> and <em>Aliferous</em>
+      </p>
+    </div>
+
+    <div class="cover-meta">
+      <strong>Hesham Malik</strong><br />
+      with Mohan Naik, Nirupa Naik, Shilpa Nasnolkar,<br />
+      Sonia Rodrigues Sabharwal, Veenita Chendvankar &amp; Yolanda De Sousa Kammermeier<br /><br />
+      Městské muzeum Králíky · Muzeum Černošín · Berlin · Paris · Luxembourg<br />
+      Concluding Indian Presentation curated by Carpe Diem Art &amp; Learning Center, Goa<br />
+      2027 – 2028
+    </div>
+  </section>
+
+  <!-- PAGE 2: COLOPHON & ISBN METADATA -->
+  <section class="page colophon-page">
+    <div>
+      <div class="colophon-block">
+        <span class="colophon-label">Publication Title</span>
+        <strong>SYMBIOSIS: Cross-Cultural Dialogues on Shared Canvases</strong><br />
+        Comprising the Museum Exhibitions <em>Samay – Čas</em> and <em>Aliferous</em><br />
+        Published on the occasion of the Concluding Indian Presentation curated by Carpe Diem Art &amp; Learning Center, Majorda, Goa, India (2027–2028).
+      </div>
+
+      <div class="colophon-block">
+        <span class="colophon-label">Curatorial &amp; Institutional Facilitation</span>
+        <strong>Daegal Godinho</strong> — Director, Carpe Diem Art &amp; Learning Center, Goa, India<br />
+        <strong>Michal Kos</strong> — Director, Městské muzeum Králíky, Czech Republic
+      </div>
+
+      <div class="colophon-block">
+        <span class="colophon-label">Participating Artists</span>
+        <strong>Lead Collaborator:</strong> Hesham Malik<br />
+        <strong>Chapter I (<em>Samay – Čas</em>):</strong> Mohan Naik<br />
+        <strong>Chapter II (<em>Aliferous</em>):</strong> Nirupa Naik, Shilpa Nasnolkar, Sonia Rodrigues Sabharwal, Veenita Chendvankar, Yolanda De Sousa Kammermeier
+      </div>
+
+      <div class="colophon-block">
+        <span class="colophon-label">Institutional Exhibition Record</span>
+        &bull; <strong>Městské muzeum Králíky</strong> (Municipal Museum of Králíky), Czech Republic — <em>Samay – Čas</em> (January 9 – February 28, 2025)<br />
+        &bull; <strong>Muzeum Černošín</strong> (Černošín Municipal Museum), Czech Republic — <em>Aliferous</em> (September 15 – November 12, 2025)<br />
+        &bull; <strong>Private Institutional Showcases</strong> — Berlin, Paris &amp; Luxembourg (2025–2026)<br />
+        &bull; <strong>Carpe Diem Art &amp; Learning Center</strong>, Majorda, Goa, India — Concluding Indian Presentation (2027–2028)
+      </div>
+
+      <div class="colophon-block">
+        <span class="colophon-label">Publisher &amp; ISBN Registration</span>
+        <strong>Carpe Diem Art &amp; Learning Center</strong><br />
+        H.No. 36/2, Gomes Waddo, Majorda, Salcete, Goa 403713, India<br />
+        www.carpediemgoa.com<br /><br />
+        <strong>ISBN (Print Edition):</strong> 978-93-[XXXXXX-X-X]<br />
+        <strong>ISBN (Digital / PDF Monograph):</strong> 978-93-[XXXXXX-X-X]<br />
+        Registered via the Raja Rammohun Roy National Agency for ISBN, Ministry of Education, Government of India.
+      </div>
+    </div>
+
+    <div style="font-size: 7.4pt; color: var(--ink-muted);">
+      © 2027 Carpe Diem Art &amp; Learning Center, Goa, and the respective artists &amp; contributing authors. All rights reserved. No part of this publication may be reproduced, stored in a retrieval system, or transmitted in any form without prior written permission from the publisher. Printed on archival acid-free paper.
+    </div>
+  </section>
+
+  <!-- PAGE 3: TABLE OF CONTENTS -->
+  <section class="page">
+    <div>
+      <div class="eyebrow">Contents</div>
+      <h2 class="section-heading">Structure of the Monograph</h2>
+      <div class="divider"></div>
+
+      <div class="toc-row">
+        <div>
+          <div class="toc-chapter">Joint Curatorial Foreword</div>
+          <div class="toc-detail">Daegal Godinho &amp; Michal Kos</div>
+        </div>
+        <div class="toc-detail">Front Matter</div>
+      </div>
+
+      <div class="toc-row">
+        <div>
+          <div class="toc-chapter">Chapter I: <em>Samay – Čas</em> (Time)</div>
+          <div class="toc-detail">Hesham Malik &amp; Mohan Naik · Městské muzeum Králíky · Plates 01 – 20</div>
+        </div>
+        <div class="toc-detail">I</div>
+      </div>
+
+      <div class="toc-row">
+        <div>
+          <div class="toc-chapter">Chapter II: <em>Aliferous</em> (Winged)</div>
+          <div class="toc-detail">Hesham Malik with Goan Women Artists · Muzeum Černošín · Plates 21 – 41</div>
+        </div>
+        <div class="toc-detail">II</div>
+      </div>
+
+      <div class="toc-row">
+        <div>
+          <div class="toc-chapter">Exhibition &amp; Provenance Arc (2025–2028)</div>
+          <div class="toc-detail">Goa · Králíky · Černošín · Berlin · Paris · Luxembourg · Return to India</div>
+        </div>
+        <div class="toc-detail">Archive</div>
+      </div>
+
+      <div class="toc-row">
+        <div>
+          <div class="toc-chapter">Participating Artists</div>
+          <div class="toc-detail">Biographical Profiles &amp; Institutional Honors</div>
+        </div>
+        <div class="toc-detail">Appendix</div>
+      </div>
+    </div>
+
+    <div style="font-family: 'Inter', sans-serif; font-size: 7.8pt; color: var(--ink-muted);">
+      All works documented in this volume are executed in mixed media on canvas, measuring 100 × 120 cm (or 120 × 100 cm in vertical orientation).
+    </div>
+  </section>
+
+  <!-- PAGE 4: JOINT CURATORIAL FOREWORD -->
+  <section class="page">
+    <div>
+      <div class="eyebrow">Curatorial Foreword</div>
+      <h2 class="section-heading">Bridging Continents on a Single Surface</h2>
+      <div class="divider"></div>
+
+      <p>When two artistic worlds meet on the same canvas, painting ceases to be a solitary monologue and becomes a living conversation. <em>Symbiosis</em> was born from a simple yet radical premise: what happens when artists shaped by distinct geographies, memories, and visual vocabularies surrender sole authorship of the picture plane and build a shared visual language together?</p>
+
+      <p>Operating from opposite sides of the globe—from the coastal villages of Goa, India, to the historic foothills of Králický Sněžník and Western Bohemia in the Czech Republic—our institutions joined forces to nurture this cross-cultural exchange. First realized through <em>Samay – Čas</em>, a twenty-work dialogue between Hesham Malik and Goan master Mohan Naik at Městské muzeum Králíky, and expanded through <em>Aliferous</em>, a collaborative cycle uniting Hesham Malik with five acclaimed Goan women artists at Muzeum Černošín, the forty-one canvases documented in this volume trace a remarkable physical and cultural trajectory.</p>
+
+      <p>Created in studio sessions in Goa, exhibited in Central European municipal museums, presented in curated private showcases in Berlin, Paris, and Luxembourg, and returning home to India for its concluding presentation in 2027–2028, <em>Symbiosis</em> demonstrates that contemporary art flourishes most vividly when borders dissolve into mutual curiosity, respect, and shared creation.</p>
+    </div>
+
+    <div class="signatures">
+      <div>
+        <div class="sig-name">Daegal Godinho</div>
+        <div class="sig-title">Director, Carpe Diem Art &amp; Learning Center<br />Majorda, Goa, India</div>
+      </div>
+      <div>
+        <div class="sig-name">Michal Kos</div>
+        <div class="sig-title">Director, Městské muzeum Králíky<br />Králíky, Czech Republic</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: CHAPTER I OPENER -->
+  <section class="page chapter-opener">
+    <div>
+      <div class="chapter-num">Chapter I</div>
+      <h2 class="chapter-title"><em>Samay – Čas</em> (Time)</h2>
+      <div class="chapter-artists">Hesham Malik &amp; Mohan Naik</div>
+      <div class="divider"></div>
+      <div class="chapter-venue">
+        Exhibited at Městské muzeum Králíky, Czech Republic<br />
+        Opening Reception: January 9, 2025 · On View through February 28, 2025<br />
+        Twenty Collaborative Works · Mixed Media on Canvas · 100 × 120 cm
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 6: CHAPTER I ESSAY -->
+  <section class="page">
+    <div>
+      <div class="eyebrow">Chapter I · Critical Essay</div>
+      <h2 class="section-heading">Common Painting, Common Vision</h2>
+      <div class="divider"></div>
+
+      <p>The exhibition <em>Samay</em>—the Hindi word for "Time" (<em>Čas</em> in Czech)—unites the visual worlds of Hesham Malik, based in Prague, and acclaimed Indian painter Mohan Naik, working from his native village of Cuncolim in South Goa. Across twenty shared canvases, two distinct meditations on time, memory, and human presence intertwine into a layered pictorial dialogue.</p>
+
+      <p>Mohan Naik evokes childhood memories of rural Goa through lyrical scenes of villagers, fields, stones, trees, and morning herds. Executed with disciplined draftsmanship and crisp contours, his imagery celebrates the enduring bond between humanity and the quiet rhythms of village life. In counterpoint, Hesham Malik investigates the shifting cultural and psychological dimensions of contemporary existence—layering saturated monochrome fields, tactile surfaces, and mosaic-like silhouettes that invite the viewer to look beneath surface appearances.</p>
+
+      <p>Rather than dividing the canvas into separate territories, the two artists allowed individual boundaries to dissolve. Ambiguous spatial relationships emerge where observation and poetic memory overlap, asking viewers to actively construct and deconstruct the visual narrative. Instead of rigid separation between figure and ground, <em>Samay</em> explores tension and equilibrium—stability and movement, concreteness and elusiveness, memory and renewal.</p>
+
+      <h3 class="sub-heading">A Dialogue Across Geographies</h3>
+      <p>Opened on January 9, 2025, at Městské muzeum Králíky—a cultural center at the foothills of Králický Sněžník near the tri-border region of Czechia, Poland, and Germany—under the direction of Michal Kos and the curatorial patronage of Daegal Godinho, <em>Samay</em> established an enduring cultural bridge between Central Europe and Goa, welcoming students, schools, and local communities into an unprecedented artistic conversation.</p>
+    </div>
+
+    <div style="font-family: 'Inter', sans-serif; font-size: 7.8pt; color: var(--ink-muted);">
+      Plates 01 – 20 follow in exhibition sequence with English titles, Devanagari subtitles, and curatorial thematic notes.
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER I PLATES (01 - 20) ==================== -->
+
+  <!-- PLATE 01 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Aatmo.jpg" alt="Aatmo — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 01 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Aatmo</em> <span class="devanagari">आत्म</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">A meditation on the soul experienced not merely as an interior sanctuary, but as a presence reflected outward through landscape, companions, and lived surroundings.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 02 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Raan.jpg" alt="Raan — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 02 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Raan</em> <span class="devanagari">रान</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">Entering the quiet of the forest undisturbed, where wild creatures move freely and the descending woodland atmosphere envelops the observer in stillness.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 03 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Gajanan.jpg" alt="Gajanan — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 03 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Gajanan</em> <span class="devanagari">गजानन</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">An exploration of wordless kinship between human and animal companions, moving together through sunlit fields in unhurried, natural harmony.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 04 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Chandra.jpg" alt="Chandra — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 04 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Chandra</em> <span class="devanagari">चन्द्र</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">Beneath luminous moonlight, shadows recede and two gazes meet—capturing the delicate, instinctive awakening of devotion that endures across distance and time.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 05 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Twin.jpg" alt="Twins — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 05 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Twins</em> <span class="devanagari">जुड़वां</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">Guarded by mirrored mosaic sentinels, two figures embody an unbreakable lifelong bond that remains palpable even across physical absence.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 06 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Sukhi.jpg" alt="Sukhi — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 06 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Sukhi</em> <span class="devanagari">सुखी</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">A celebration of spontaneous inner contentment—a quiet joy arising without external effort that nourishes the spirit and strengthens human connection.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 07 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Eesome.jpg" alt="Eesome — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 07 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Eesome</em> <span class="devanagari">उदाहरण</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">Finding grace in human diversity—where contrasting garments, gestures, and histories converge against a nocturnal ground to generate shared light.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 08 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Kilig.jpg" alt="Kilig — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 08 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Kilig</em> <span class="devanagari">उमंग</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">Set against an expansive cerulean sky, the painting captures the sudden exhilaration of reunion and the recognition of a timeless spiritual kinship.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 09 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Magoa.jpg" alt="Magoa — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 09 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Magoa</em> <span class="devanagari">हृदयवेदना</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">Reflecting on estrangement and reconciliation, expressing a longing for barriers to dissolve into the lush greenery and blossoms of a shared landscape.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 10 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Ebullient.jpg" alt="Ebullient — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 10 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Ebullient</em> <span class="devanagari">आनंददायक</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">An affirmation of steadfast friendship and mutual loyalty—standing shoulder to shoulder through human imperfection with unwavering warmth.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 11 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Alma.jpg" alt="Alma — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 11 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Alma</em> <span class="devanagari">आत्मा</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">Framed by dynamic gestural figures on an emerald ground, a central meditative figure embodies the union of souls across time and geography.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 12 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Lagom.jpg" alt="Lagom — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 12 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Lagom</em> <span class="devanagari">संतुलन</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">Walking the delicate threshold between impulse and restraint, drawing hard-won wisdom from experience to sustain equilibrium and integrity.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 13 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Sun.jpg" alt="Sun God — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 13 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Sun God</em> <span class="devanagari">सूर्य</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">A radiant vermilion field evoking solar blessing, renewal, and the transformative arrival of new life after a long season of waiting.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 14 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Verdes.jpg" alt="Verdes — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 14 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Verdes</em> <span class="devanagari">नीला</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">A wry, tender reflection on mindful living—balancing care for body and spirit with the playful, irrepressible pull of earthly pleasures.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 15 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Yugen.jpg" alt="Yugen — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 15 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Yugen</em> <span class="devanagari">रहस्यपूर्ण</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">Inspired by the Japanese aesthetic of <em>yūgen</em>—a subtle, mysterious grace sensed beneath the visible surface rather than stated outright.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 16 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Sonder.jpg" alt="Sonder — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 16 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Sonder</em> <span class="devanagari">जाँच</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">The sudden awareness that every stranger encountered along the path inhabits an inner world as vivid, intricate, and storied as one's own.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 17 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Sagrad.jpg" alt="Holy (Sagrad) — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 17 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Holy (Sagrad)</em> <span class="devanagari">पवित्र</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">Flanked by ancestral silhouettes on an earthy terracotta ground, honoring the quiet guidance of forebears as a living sacred presence.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 18 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Thaamba.jpg" alt="Thaamba — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 18 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Thaamba</em> <span class="devanagari">थांबा</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">A tribute to beloved animal companions whose restless wanderings spark tender concern and remind us how deeply they anchor daily family life.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 19 -->
+  <section class="page plate-page">
+    <div class="plate-frame">
+      <img src="images/Irenic.jpg" alt="Irenic — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 19 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 100 × 120 cm</span>
+      </div>
+      <div class="plate-title"><em>Irenic</em> <span class="devanagari">शान्ति</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">An offering of peace and gratitude—extending a golden token of reconciliation and serenity across terrestrial and celestial realms.</p>
+    </div>
+  </section>
+
+  <!-- PLATE 20 -->
+  <section class="page plate-page">
+    <div class="plate-frame portrait">
+      <img src="images/Reverie.jpg" alt="Reverie — Hesham Malik and Mohan Naik" />
+    </div>
+    <div class="plate-caption-box">
+      <div class="plate-header">
+        <span class="plate-number">Plate 20 · Samay – Čas</span>
+        <span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span>
+      </div>
+      <div class="plate-title"><em>Reverie</em> <span class="devanagari">भ्रमित</span></div>
+      <div class="plate-creators">Hesham Malik &amp; Mohan Naik</div>
+      <p class="plate-note">Suspended in inward contemplation against a deep nocturnal ground, where imagination lifts the spirit beyond the weight of everyday reality.</p>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER II OPENER & ESSAY ==================== -->
+
+  <section class="page chapter-opener">
+    <div>
+      <div class="chapter-num">Chapter II</div>
+      <h2 class="chapter-title"><em>Aliferous</em> (Winged)</h2>
+      <div class="chapter-artists">
+        Hesham Malik with Nirupa Naik, Shilpa Nasnolkar,<br />
+        Sonia Rodrigues Sabharwal, Veenita Chendvankar &amp; Yolanda De Sousa Kammermeier
+      </div>
+      <div class="divider"></div>
+      <div class="chapter-venue">
+        Exhibited at Muzeum Černošín, Czech Republic<br />
+        September 15 – November 12, 2025 · Opening Reception: September 20, 2025<br />
+        Twenty-One Collaborative Works · Mixed Media on Canvas · 120 × 100 cm
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div>
+      <div class="eyebrow">Chapter II · Curatorial Essay</div>
+      <h2 class="section-heading">The Power Built Together</h2>
+      <div class="divider"></div>
+
+      <p>Taking its title from the Latin <em>ala</em> ("wing"), <em>Aliferous</em>—meaning "winged"—celebrates the creative force, resilience, and cultural stewardship of women. Building upon the collaborative methodology inaugurated in <em>Samay</em>, Hesham Malik partnered with five distinguished Goan women artists—Nirupa Naik, Shilpa Nasnolkar, Sonia Rodrigues Sabharwal, Veenita Chendvankar, and Yolanda De Sousa Kammermeier—to create a body of canvases in which each painting began with the distinct visual voice of a female co-creator before being completed through Malik's layered brushwork and structural interventions.</p>
+
+      <p>Working directly with his hands to build atmospheric grounds and employing natural tools—including a porcupine quill—to inscribe fine rhythmic linework, Malik responded to the devotional, expressionist, meditative, folk-inspired, and ceramic-textured foundations laid by his Goan collaborators. Rather than overwriting the initial composition, each intervention acts as a visual echo, amplifying the emotional and symbolic resonance of the original motif.</p>
+
+      <h3 class="sub-heading">A Global Chorus of Women's Voices</h3>
+      <p>Presented at Muzeum Černošín—housed in a historic former rectory in Western Bohemia—from September 15 through November 12, 2025, the exhibition paired the paintings with reflections from the participating Goan artists alongside women educators, physicians, clergy, scholars, and civic leaders from across five continents, transforming the gallery into a forum on equality, maternal strength, and creative self-determination.</p>
+    </div>
+
+    <div style="font-family: 'Inter', sans-serif; font-size: 7.8pt; color: var(--ink-muted);">
+      Plates 21 – 41 follow, grouped sequentially by each Goan co-creator.
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER II PLATES (21 - 41) ==================== -->
+
+  <!-- NIRUPA NAIK (Plates 21 - 24) -->
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-01.jpg" alt="Aliferous I" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 21 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous I</em></div>
+      <div class="plate-creators">Nirupa Naik &amp; Hesham Malik</div>
+      <p class="plate-note">Devotional tenderness meets nocturnal abstraction as a golden silhouette rises above a classical Radha–Krishna vignette, honoring <em>Naari Shakti</em> and feminine resilience.</p>
+    </div>
+  </section>
+
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-02.jpg" alt="Aliferous II" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 22 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous II</em></div>
+      <div class="plate-creators">Nirupa Naik &amp; Hesham Malik</div>
+      <p class="plate-note">Maternal intimacy and communal memory unfold beneath a cobalt palm, surrounded by dancing mosaic figures against a deep black ground.</p>
+    </div>
+  </section>
+
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-03.jpg" alt="Aliferous III" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 23 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous III</em></div>
+      <div class="plate-creators">Nirupa Naik &amp; Hesham Malik</div>
+      <p class="plate-note">Framed by radiant vermilion and sacred script, a central figure cradles an oil lamp flanked by celestial guardians.</p>
+    </div>
+  </section>
+
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-04.jpg" alt="Aliferous IV" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 24 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous IV</em></div>
+      <div class="plate-creators">Nirupa Naik &amp; Hesham Malik</div>
+      <p class="plate-note">An aura of golden light surrounds a quiet offering beside a towering coastal palm and a luminous standing sentinel.</p>
+    </div>
+  </section>
+
+  <!-- SHILPA NASNOLKAR (Plates 25 - 28) -->
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-05.jpg" alt="Aliferous V" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 25 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous V</em></div>
+      <div class="plate-creators">Shilpa Nasnolkar &amp; Hesham Malik</div>
+      <p class="plate-note">Architectural fragments and expressive brushwork anchor two poised silhouettes against an olive-moss ground, celebrating adaptability and strength.</p>
+    </div>
+  </section>
+
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-06.jpg" alt="Aliferous VI" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 26 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous VI</em></div>
+      <div class="plate-creators">Shilpa Nasnolkar &amp; Hesham Malik</div>
+      <p class="plate-note">Emerging from velvety darkness, two ochre-and-gold figures engage in an intimate gesture of mutual recognition and support.</p>
+    </div>
+  </section>
+
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-07.jpg" alt="Aliferous VII" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 27 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous VII</em></div>
+      <div class="plate-creators">Shilpa Nasnolkar &amp; Hesham Malik</div>
+      <p class="plate-note">A monumental central figure holds aloft a crimson form, embodying the nurturing power and creative endurance of womanhood.</p>
+    </div>
+  </section>
+
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-08.jpg" alt="Aliferous VIII" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 28 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous VIII</em></div>
+      <div class="plate-creators">Shilpa Nasnolkar &amp; Hesham Malik</div>
+      <p class="plate-note">Set against a rich plum backdrop, three totemic silhouettes weave urban memory and poetic abstraction into a shared visual rhythm.</p>
+    </div>
+  </section>
+
+  <!-- SONIA RODRIGUES SABHARWAL (Plates 29 - 32) -->
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-09.jpg" alt="Aliferous IX" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 29 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous IX</em></div>
+      <div class="plate-creators">Sonia Rodrigues Sabharwal &amp; Hesham Malik</div>
+      <p class="plate-note">A serene meditative figure in warm amber and crimson is attended by two nocturnal spirits, reflecting on grace, compassion, and inner poise.</p>
+    </div>
+  </section>
+
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-10.jpg" alt="Aliferous X" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 30 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous X</em></div>
+      <div class="plate-creators">Sonia Rodrigues Sabharwal &amp; Hesham Malik</div>
+      <p class="plate-note">Luminous white and cerulean angels hover around a contemplative figure set against a vibrant vermilion field and golden mosaic earth.</p>
+    </div>
+  </section>
+
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-11.jpg" alt="Aliferous XI" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 31 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous XI</em></div>
+      <div class="plate-creators">Sonia Rodrigues Sabharwal &amp; Hesham Malik</div>
+      <p class="plate-note">Holding a delicate vessel in stillness, a central figure listens to the quiet guidance of winged presences emerging from gilded shadows.</p>
+    </div>
+  </section>
+
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-12.jpg" alt="Aliferous XII" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 32 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous XII</em></div>
+      <div class="plate-creators">Sonia Rodrigues Sabharwal &amp; Hesham Malik</div>
+      <p class="plate-note">A cobalt-robed meditator bearing a blooming lotus flame is flanked by emerald-textured dancers, symbolizing boundless spiritual vitality.</p>
+    </div>
+  </section>
+
+  <!-- VEENITA CHENDVANKAR (Plates 33 - 36) -->
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-13.jpg" alt="Aliferous XIII" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 33 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous XIII</em></div>
+      <div class="plate-creators">Veenita Chendvankar &amp; Hesham Malik</div>
+      <p class="plate-note">Folk-inspired pastoral storytelling unfolds across layered registers of earth, river, and emerald sky, celebrating feminine agency and harmony with nature.</p>
+    </div>
+  </section>
+
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-14.jpg" alt="Aliferous XIV" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 34 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous XIV</em></div>
+      <div class="plate-creators">Veenita Chendvankar &amp; Hesham Malik</div>
+      <p class="plate-note">Crowning a quiet hill above stylized botanical forms, a serene figure looks outward in affirmation of self-knowledge and inner strength.</p>
+    </div>
+  </section>
+
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-15.jpg" alt="Aliferous XV" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 35 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous XV</em></div>
+      <div class="plate-creators">Veenita Chendvankar &amp; Hesham Malik</div>
+      <p class="plate-note">Mythic winged creatures and a golden celestial lion soar above a folkloric garden, bridging earthly devotion and transcendent grace.</p>
+    </div>
+  </section>
+
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-16.jpg" alt="Aliferous XVI" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 36 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous XVI</em></div>
+      <div class="plate-creators">Veenita Chendvankar &amp; Hesham Malik</div>
+      <p class="plate-note">A leaping mosaic beast arcs across a twilight sky over blooming wildflowers, evoking devotion, sacrifice, and enduring love.</p>
+    </div>
+  </section>
+
+  <!-- YOLANDA DE SOUSA KAMMERMEIER (Plates 37 - 41) -->
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-17.jpg" alt="Aliferous XVII" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 37 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous XVII</em></div>
+      <div class="plate-creators">Yolanda De Sousa Kammermeier &amp; Hesham Malik</div>
+      <p class="plate-note">A richly textured domestic portrait is surmounted by a weightless, soaring spirit—asserting equality, autonomy, and creative freedom.</p>
+    </div>
+  </section>
+
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-18.jpg" alt="Aliferous XVIII" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 38 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous XVIII</em></div>
+      <div class="plate-creators">Yolanda De Sousa Kammermeier &amp; Hesham Malik</div>
+      <p class="plate-note">Set upon patterned Goan tiles against a vibrant green wall, a traveler and companion dog are watched over by a stately ancestral presence.</p>
+    </div>
+  </section>
+
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-19.jpg" alt="Aliferous XIX" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 39 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous XIX</em></div>
+      <div class="plate-creators">Yolanda De Sousa Kammermeier &amp; Hesham Malik</div>
+      <p class="plate-note">Against a joyful magenta backdrop, a guitarist strums beside a crowing rooster while buoyant silhouettes dance overhead.</p>
+    </div>
+  </section>
+
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-20.jpg" alt="Aliferous XX" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 40 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous XX</em></div>
+      <div class="plate-creators">Yolanda De Sousa Kammermeier &amp; Hesham Malik</div>
+      <p class="plate-note">Behind a seated figure in a cobalt interior, two towering silhouettes gesture in dialogue—pointing toward visibility, leadership, and parity.</p>
+    </div>
+  </section>
+
+  <section class="page plate-page">
+    <div class="plate-frame portrait"><img src="images/aliferous-21.jpg" alt="Aliferous XXI" /></div>
+    <div class="plate-caption-box">
+      <div class="plate-header"><span class="plate-number">Plate 41 · Aliferous</span><span class="plate-specs">Mixed media on canvas · 120 × 100 cm</span></div>
+      <div class="plate-title"><em>Aliferous XXI</em></div>
+      <div class="plate-creators">Yolanda De Sousa Kammermeier &amp; Hesham Malik</div>
+      <p class="plate-note">A golden frame encloses a figure bearing a peace emblem, cradled within a monumental mosaic embrace that dissolves barriers to love.</p>
+    </div>
+  </section>
+
+  <!-- ==================== BACK MATTER: PROVENANCE & ARTIST BIOS ==================== -->
+
+  <section class="page">
+    <div>
+      <div class="eyebrow">Archival Record</div>
+      <h2 class="section-heading">Exhibition &amp; Provenance Arc (2025–2028)</h2>
+      <div class="divider"></div>
+
+      <div class="timeline-item">
+        <div class="timeline-phase">Phase I · Studio Creation in Goa, India</div>
+        <p style="margin-bottom: 0;">Collaborative painting sessions uniting Hesham Malik with Mohan Naik and five Goan women artists under the institutional facilitation of Carpe Diem Art &amp; Learning Center, Majorda, Goa.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-phase">Phase II · Městské muzeum Králíky, Czech Republic (Jan 9 – Feb 28, 2025)</div>
+        <p style="margin-bottom: 0;">Inaugural European museum presentation of the twenty-work cycle <em>Samay – Čas</em> by Hesham Malik and Mohan Naik, curated in partnership with Museum Director Michal Kos.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-phase">Phase III · Muzeum Černošín, Czech Republic (Sep 15 – Nov 12, 2025)</div>
+        <p style="margin-bottom: 0;">European museum presentation of <em>Aliferous</em>, uniting Hesham Malik with Nirupa Naik, Shilpa Nasnolkar, Sonia Rodrigues Sabharwal, Veenita Chendvankar, and Yolanda De Sousa Kammermeier.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-phase">Phase IV · Private Institutional Showcases — Berlin, Paris &amp; Luxembourg (2025–2026)</div>
+        <p style="margin-bottom: 0;">Curated collector and institutional viewings in Berlin, Paris, and Luxembourg, extending the cross-cultural dialogue across Western Europe.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-phase">Phase V · Concluding Indian Presentation, Goa (2027–2028)</div>
+        <p style="margin-bottom: 0;">Return of the <em>Symbiosis</em> cycle to India for its concluding curatorial presentation under the direction of Daegal Godinho and Carpe Diem Art &amp; Learning Center, Goa.</p>
+      </div>
+    </div>
+
+    <div style="font-family: 'Inter', sans-serif; font-size: 7.8pt; color: var(--ink-muted);">
+      Carpe Diem Art &amp; Learning Center · H.No. 36/2, Gomes Waddo, Majorda, Salcete, Goa 403713, India
+    </div>
+  </section>
+
+  <!-- ARTIST BIOGRAPHIES (PART 1) -->
+  <section class="page">
+    <div>
+      <div class="eyebrow">Appendix</div>
+      <h2 class="section-heading">Participating Artists</h2>
+      <div class="divider"></div>
+
+      <div class="bio-entry">
+        <div class="bio-name">Hesham Malik</div>
+        <div class="bio-role">Lead Collaborator · Prague, Czech Republic</div>
+        <p class="bio-text">Born in Bahrain in 1978, Hesham Malik spent his formative years in India and the United Arab Emirates before studying at the University of Waterloo in Canada and specializing in art and design at Parsons School of Design and the Museum of Modern Art (MoMA) in New York. Living and working in Prague, he has presented more than 100 solo and institutional exhibitions worldwide. Known for saturated color fields, tactile textures, and hand-and-quill techniques, he was named a Master of Contemporary Art by <em>ArtTour International</em> (New York, 2015) and honored in Dubai for his global artistic and educational contributions.</p>
+      </div>
+
+      <div class="bio-entry">
+        <div class="bio-name">Mohan Naik</div>
+        <div class="bio-role">Co-Creator, <em>Samay – Čas</em> · Cuncolim, Goa, India</div>
+        <p class="bio-text">Born in 1960 in the village of Cuncolim, South Goa, Mohan Naik earned his Bachelor of Fine Arts from the Goa College of Art. Deeply rooted in the rural landscape of his native village, Naik translates childhood memories of agrarian life—villagers, morning herds, trees, and stones—into serene, finely structured compositions that celebrate the quiet dignity of village existence. His works have been exhibited in solo and retrospective shows across India, the United Kingdom, New York, Singapore, and Dubai.</p>
+      </div>
+
+      <div class="bio-entry">
+        <div class="bio-name">Nirupa Naik</div>
+        <div class="bio-role">Co-Creator, <em>Aliferous</em> · Savoi Verem, Goa, India</div>
+        <p class="bio-text">Born in the village of Savoi Verem, Goa, Nirupa Naik studied fine arts in Mumbai on the encouragement of mentor Laxman Pai and has exhibited widely in India and abroad since 1976. Her paintings weave childhood memory, poetry, Hindu iconography, and the lush hills and ponds of Goa into luminous explorations of womanhood and spiritual growth. She serves as a designer at the Design &amp; Development Centre, Government of Goa, and is a recipient of the Lalit Kala Akademi &amp; Goa Kala Academy Award (1999) and the Menezes Braganza Institute Award (2000).</p>
+      </div>
+
+      <div class="bio-entry">
+        <div class="bio-name">Shilpa Nasnolkar</div>
+        <div class="bio-role">Co-Creator, <em>Aliferous</em> · Goa, India</div>
+        <p class="bio-text">Shilpa Nasnolkar is a contemporary artist from Goa recognized for expressionist paintings that unite elements of abstraction and surrealism. Her visual language thrives on the tension between poetic imagination and contemporary urban reality, combining bold, uninhibited brushwork with fluid dreamlike imagery drawn from human emotion and the Goan landscape.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTIST BIOGRAPHIES (PART 2) -->
+  <section class="page">
+    <div>
+      <div class="eyebrow">Appendix · Continued</div>
+      <h2 class="section-heading">Participating Artists</h2>
+      <div class="divider"></div>
+
+      <div class="bio-entry">
+        <div class="bio-name">Sonia Rodrigues Sabharwal</div>
+        <div class="bio-role">Co-Creator, <em>Aliferous</em> · Goa, India</div>
+        <p class="bio-text">Sonia Rodrigues Sabharwal earned her Bachelor of Fine Arts from the Goa College of Art (Mumbai University) in 1989 and held her debut solo exhibition at Gallery Steps in New Delhi in 1995. Celebrated for evocative figurative paintings exploring human relationships, faith, and inner grace through luminous shades of blue, rose, and green, she has exhibited nationally across India and contributed to craft design initiatives with the Office of the Development Commissioner (Handicrafts) in New Delhi.</p>
+      </div>
+
+      <div class="bio-entry">
+        <div class="bio-name">Veenita Chendvankar</div>
+        <div class="bio-role">Co-Creator, <em>Aliferous</em> · Goa, India</div>
+        <p class="bio-text">A 2008 BFA graduate of the Goa College of Fine Art, Veenita Chendvankar creates intuitive acrylic paintings inspired by nature, dreams, and Indian folk traditions including Madhubani and Warli. Reinterpreting rhythmic folk motifs with a contemporary sensibility, her works explore love, peace, and the shared spiritual energy uniting humanity with the natural world.</p>
+      </div>
+
+      <div class="bio-entry">
+        <div class="bio-name">Yolanda De Sousa Kammermeier</div>
+        <div class="bio-role">Co-Creator, <em>Aliferous</em> · Calangute, Goa, India</div>
+        <p class="bio-text">A renowned Indian painter and pioneering footballer named "Player of the Decade" in 1980 before dedicating herself to visual art, Yolanda De Sousa Kammermeier earned her degree in Fine Arts (Painting) from the University of Bombay and founded <em>Art Chamber</em>, one of Goa's oldest contemporary galleries. Her richly textured, ceramic-like canvases have been exhibited across India, Germany, Canada, Hungary, Italy, and Brazil, earning the Goa State Cultural Award (2010–2011) and the international NIVO Award in Hungary (2011).</p>
+      </div>
+
+      <div class="divider"></div>
+      <p style="font-size: 10pt; color: var(--ink-secondary);">
+        <strong>Institutional Note on Carpe Diem Art &amp; Learning Center:</strong> Founded by Daegal Godinho in his mid-18th-century ancestral residence in Majorda, South Goa, Carpe Diem serves as a multidisciplinary hub for contemporary exhibitions, ceramics, theatre, music, and international cultural exchange—dedicated to bringing Goan and Indian contemporary art onto global museum stages.
+      </p>
+    </div>
+
+    <div style="font-family: 'Inter', sans-serif; font-size: 7.5pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); text-align: center;">
+      End of Text · Symbiosis (2025–2028)
+    </div>
+  </section>
+
+  <!-- BACK COVER -->
+  <section class="page back-cover-page">
+    <div style="margin-top: 24mm;">
+      <div class="eyebrow">Carpe Diem Art &amp; Learning Center · Goa</div>
+      <h2 class="section-heading" style="font-size: 22pt;">Symbiosis</h2>
+      <div class="divider"></div>
+      <p style="font-size: 11pt; line-height: 1.7; color: var(--ink-secondary); max-width: 145mm;">
+        Documenting forty-one collaborative canvases co-created in Goa by Prague-based artist Hesham Malik alongside Goan master Mohan Naik (<em>Samay – Čas</em>) and five distinguished Goan women artists—Nirupa Naik, Shilpa Nasnolkar, Sonia Rodrigues Sabharwal, Veenita Chendvankar, and Yolanda De Sousa Kammermeier (<em>Aliferous</em>).
+      </p>
+      <p style="font-size: 11pt; line-height: 1.7; color: var(--ink-secondary); max-width: 145mm;">
+        Following institutional museum exhibitions at Městské muzeum Králíky and Muzeum Černošín in the Czech Republic and private showcases in Berlin, Paris, and Luxembourg, this monograph accompanies the cycle's concluding homecoming presentation in Goa, India.
+      </p>
+    </div>
+
+    <div class="back-cover-footer">
+      <div style="font-family: 'Inter', sans-serif; font-size: 7.4pt; line-height: 1.7; color: var(--ink-secondary);">
+        <strong>Carpe Diem Art &amp; Learning Center</strong><br />
+        H.No. 36/2, Gomes Waddo, Majorda, Salcete, Goa 403713, India<br />
+        www.carpediemgoa.com · www.heshammalik.com
+      </div>
+      <div class="isbn-box">
+        <span>ISBN 978-93-[XXXXXX-X-X]</span>
+        <span style="margin-top: 1.5mm; font-size: 6pt;">BARCODE PLACEMENT</span>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
